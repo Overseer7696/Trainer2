@@ -59,7 +59,7 @@ struct SettingsView: View {
         } message: {
             Text(importError ?? "Неизвестная ошибка")
         }
-        .fileExporter(
+.fileExporter(
     isPresented: $store.showExporter,
     document: store.exportDocument ?? BackupDocument(),
     contentType: .json,
