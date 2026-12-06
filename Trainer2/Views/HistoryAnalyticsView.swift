@@ -141,6 +141,7 @@ struct HistoryView: View {
             "Запись клиента «\($0.clientName)» будет удалена."
         } ?? ""
     )
+}   
 }
 
     private func workoutRow(_ workout: WorkoutMetric) -> some View {
