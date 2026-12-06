@@ -59,6 +59,11 @@ struct SettingsView: View {
         } message: {
             Text(importError ?? "Неизвестная ошибка")
         }
-        .fileExporter(isPresented: $store.showExporter, document: $store.exportDocument, contentType: .json, defaultFilename: "trainer-backup") { _ in }
+        .fileExporter(
+    isPresented: $store.showExporter,
+    document: store.exportDocument ?? BackupDocument(),
+    contentType: .json,
+    defaultFilename: "trainer-backup"
+) { _ in }
     }
 }
