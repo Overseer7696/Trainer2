@@ -115,10 +115,33 @@ struct HistoryView: View {
             }
         }
         .sheet(isPresented: $showOverall) { OverallProgressView() }
-        .confirmationDialog("Удалить тренировку?", item: $deletingWorkout) { workout in
-            Button("Удалить запись", role: .destructive) { store.data.workouts.removeAll { $0.id == workout.id } }
-        } message: { workout in Text("Запись клиента «\(workout.clientName)» будет удалена.") }
+.confirmationDialog(
+    "Удалить тренировку?",
+    isPresented: Binding(
+        get: { deletingWorkout != nil },
+        set: { if !$0 { deletingWorkout = nil } }
+    ),
+    titleVisibility: .visible
+) {
+    Button("Удалить запись", role: .destructive) {
+        if let workout = deletingWorkout {
+            store.data.workouts.removeAll {
+                $0.id == workout.id
+            }
+        }
+        deletingWorkout = nil
     }
+
+    Button("Отмена", role: .cancel) {
+        deletingWorkout = nil
+    }
+} message: {
+    Text(
+        deletingWorkout.map {
+            "Запись клиента «\($0.clientName)» будет удалена."
+        } ?? ""
+    )
+}
 
     private func workoutRow(_ workout: WorkoutMetric) -> some View {
         HStack(spacing: 12) {
