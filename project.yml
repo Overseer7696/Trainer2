@@ -1,0 +1,24 @@
+name: Trainer2
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: "Тренер"
+    INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.health-fitness"
+targets:
+  Trainer2:
+    type: application
+    platform: iOS
+    sources:
+      - path: Trainer2
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.trainer2
+        PRODUCT_NAME: Trainer2
+        SWIFT_EMIT_LOC_STRINGS: YES
